@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium Modern Calculator Web Application">
+    <title>Futuristic Calculator</title>
+    
+    <!-- CSS and Fonts -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Top Controls for Premium Features -->
+        <div class="top-controls">
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button id="history-toggle" class="icon-btn" title="Toggle History" aria-label="Toggle History">
+                <i class="fas fa-history"></i>
+            </button>
+            <button id="sound-toggle" class="icon-btn active" title="Toggle Sound" aria-label="Toggle Sound">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <!-- Theme Color Switcher -->
+            <div class="theme-colors">
+                <div class="color-dot active" data-color="neon-blue" style="--dot-color: #00f3ff;" title="Neon Blue"></div>
+                <div class="color-dot" data-color="neon-purple" style="--dot-color: #b026ff;" title="Neon Purple"></div>
+                <div class="color-dot" data-color="neon-green" style="--dot-color: #00ff66;" title="Neon Green"></div>
+            </div>
+        </div>
+
+        <!-- Sliding History Panel -->
+        <div id="history-panel" class="history-panel hidden">
+            <div class="history-header">
+                <h3>History</h3>
+                <button id="clear-history" class="icon-btn" title="Clear History" aria-label="Clear History"><i class="fas fa-trash"></i></button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </div>
+
+        <!-- Main Calculator UI -->
+        <div class="calculator">
+            <!-- Animated Gradient Border Wrapper -->
+            <div class="calculator-border"></div>
+            
+            <div class="display" id="display">
+                <div class="previous-operand" id="previous-operand"></div>
+                <div class="current-operand" id="current-operand">0</div>
+            </div>
+            
+            <div class="keypad">
+                <!-- Top Row Functions -->
+                <button class="btn fn-btn" data-action="clear" aria-label="All Clear">AC</button>
+                <button class="btn fn-btn" data-action="delete" aria-label="Delete"><i class="fas fa-backspace"></i></button>
+                <button class="btn fn-btn" data-action="toggle-sign" aria-label="Toggle Sign">+/-</button>
+                <button class="btn op-btn" data-operator="÷" aria-label="Divide">÷</button>
+
+                <!-- 7, 8, 9, Multiply -->
+                <button class="btn num-btn" data-number="7">7</button>
+                <button class="btn num-btn" data-number="8">8</button>
+                <button class="btn num-btn" data-number="9">9</button>
+                <button class="btn op-btn" data-operator="×" aria-label="Multiply">×</button>
+
+                <!-- 4, 5, 6, Subtract -->
+                <button class="btn num-btn" data-number="4">4</button>
+                <button class="btn num-btn" data-number="5">5</button>
+                <button class="btn num-btn" data-number="6">6</button>
+                <button class="btn op-btn" data-operator="−" aria-label="Subtract">−</button>
+
+                <!-- 1, 2, 3, Add -->
+                <button class="btn num-btn" data-number="1">1</button>
+                <button class="btn num-btn" data-number="2">2</button>
+                <button class="btn num-btn" data-number="3">3</button>
+                <button class="btn op-btn" data-operator="+" aria-label="Add">+</button>
+
+                <!-- Percent, 0, Decimal, Equals -->
+                <button class="btn fn-btn" data-action="percent" aria-label="Percentage">%</button>
+                <button class="btn num-btn" data-number="0">0</button>
+                <button class="btn num-btn" data-number="." aria-label="Decimal">.</button>
+                <button class="btn eq-btn" data-action="calculate" aria-label="Equals">=</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
